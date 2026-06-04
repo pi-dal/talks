@@ -1,442 +1,457 @@
 ---
 theme: academic
 background: https://cover.sli.dev
-title: '如何用四维矢量来解决狭义相对论问题'
-slug: 'STR-Four-Vector'
-date: '2025-07-22'
+title: 如何用四维矢量来解决狭义相对论问题
+slug: STR-Four-Vector
+date: 2025-07-22
 info: |
   ## 狭义相对论四维矢量方法
   基础的时空与碰撞变换
-
   物理竞赛学习参考资料
-coverAuthor: 'pi-dal'
+coverAuthor: pi-dal
+coverAuthorUrl: https://github.com/pi-dal
+coverDate: 2025-07-22
 class: text-center
 drawings:
   persist: false
 transition: slide-left
 mdc: true
+colorSchema: auto
+canvasWidth: 980
+fonts:
+  sans: Noto Sans SC
+  serif: Noto Serif SC
+  mono: Fira Code
+highlighter: shiki
+lineNumbers: false
+themeConfig:
+  paginationX: r
+  paginationY: t
+  paginationPagesDisabled: [1]
 ---
 
-# 如何用四维矢量来解决狭义相对论问题
+# <span class="text-3xl">如何用四维矢量来解决狭义相对论问题</span>
 
-基础的时空与碰撞的变换
-
-<div class="pt-12">
-  <span class="px-2 py-1">
-    物理竞赛学习参考资料
-  </span>
+<div class="mt-6 text-sm tracking-widest text-gray-400 uppercase">
+  物理竞赛学习参考资料
 </div>
 
-<div class="abs-br m-6 flex gap-2">
-  <a href="https://github.com/slidevjs/slidev" target="_blank" alt="GitHub" title="源码"
-    class="text-xl slidev-icon-btn opacity-50 !border-none !hover:text-white">
-    <carbon-logo-github />
-  </a>
+<div class="mt-2 text-base text-gray-400/70 font-light">
+  一个关于四维矢量方法的入门介绍
 </div>
 
----
-layout: table-of-contents
+<br>
+
+<Pagination classNames="opacity-0" />
+
 ---
 
 # 目录
 
-<div style="columns: 2; column-gap: 3rem;">
+<div style="columns: 2; column-gap: 2rem;">
 
-<Toc minDepth="1" maxDepth="1" />
-
-</div>
-
-<div class="mt-12 text-center">
-
-**📖 快速导航**
-
-[🎯 核心要点总览](#核心要点总览) · [🔬 理论基础](#为什么要使用四维矢量) · [⚡ 实际应用](#相对论多普勒效应) · [💭 学习思考](#对四维矢量的思考)
-
-</div>
-
----
-
-# 核心要点总览
-
-<div class="grid grid-cols-3 gap-8 text-center mt-16">
-
-<div>
-**🔬 理论基础**
-
-四维矢量 · 洛伦兹协变性 · 能量-动量关系 · 闵可夫斯基时空
-</div>
-
-<div>
-**⚡ 物理应用**
-
-碰撞散射 · 康普顿效应 · 粒子产生湮灭 · 多普勒效应
-</div>
-
-<div>
-**💭 学习价值**
-
-优雅解题 · 物理洞察 · 竞赛实用 · 统一框架
-</div>
-
-</div>
-
-<div class="mt-16 text-center">
-
-**🎓 学习路径**
-
-理解时空本质 → 掌握数学工具 → 应用解决问题 → 深化物理洞察
+- 核心要点
+- 总览
+- 理论基础
+- 为什么要使用四维矢量
+- 闵可夫斯基的洞见
+- 构造第一组四维矢量
+- 洛伦兹变换 — 一般形式
+- 洛伦兹变换 — 确定系数
+- 基础四维矢量
+- 四维矢量关系
+- 洛伦兹协变性的数学基础
+- 协变性条件的物理意义
+- 能量-动量关系
+- 相对论多普勒效应
+- 粒子碰撞湮灭产生光子
+- 光照射粒子产生新粒子
+- 完全非弹性碰撞
+- 完全弹性碰撞
+- 康普顿散射
+- 逆康普顿散射
+- 实战举例：粒子衰变
+- 方法论总结
+- 思考与总结
 
 </div>
 
 ---
+
+<div class="absolute top-4 right-4 text-xs tracking-widest text-gray-400/70 uppercase border border-gray-200/30 px-2 py-0.5">
+  核心要点
+</div>
+
+# 总览
+
+- 🔬 **理论基础** — 四维矢量 · 洛伦兹协变性 · 能量-动量关系 · 闵可夫斯基时空
+- ⚡ **物理应用** — 碰撞散射 · 康普顿效应 · 粒子产生湮灭 · 多普勒效应
+- 💭 **学习价值** — 优雅解题 · 物理洞察 · 竞赛实用 · 统一框架
+
+<br>
+<br>
+
+> 狭义相对论本质上就是洛伦兹群的不变式的理论
+
+---
+layout: two-cols
+transition: slide-up
+---
+
+<div class="absolute top-4 right-4 text-xs tracking-widest text-gray-400/70 uppercase border border-gray-200/30 px-2 py-0.5">
+  理论基础
+</div>
 
 # 为什么要使用四维矢量
 
-在学习STR的时候，我时常会为各种场景的"本征"状态而烦恼，很多练习题的解析甚至是题目本身存在着一定的谬误。
+::left::
 
-<v-click>
+在学习 STR 的时候，我时常会为各种场景的"本征"状态而烦恼。
 
-**问题根源**：我们脑中对时间、空间的理解建立在经典的**伽利略时空**，但在爱因斯坦的狭义相对论理论中时空并不是独立的。
+**问题根源**：我们脑中对时间、空间的理解建立在经典的**伽利略时空**，但在爱因斯坦的狭义相对论中时空并不是独立的。
 
-</v-click>
+::right::
 
-<v-click>
+**狭义相对论的两个公设：**
 
-**狭义相对论的两个公设**：
+1. **光速不变原理** — 真空中的光速在所有惯性参考系中都是同一个常数
+2. **相对性原理** — 物理定律在所有惯性参考系中的形式都相同
 
-1. **光速不变原理**：真空中的光速在所有惯性参考系中都是同一个常数，与光源和观察者的运动状态无关
-2. **相对性原理**：物理定律在所有惯性参考系中的形式都相同；不存在一个"绝对静止"的惯性系
+由以上两公设出发，考虑光在真空中的传播：
 
-</v-click>
+$$
+x^2 + y^2 + z^2 - c^2 t^2 = 0
+$$
 
-<v-click>
+这个等式暗示：时间和空间并非独立，它们以一种新的几何结构统一在一起 — **闵可夫斯基时空**（使用虚数时间坐标 $ict$ 将三维空间和一维时间统一）。
 
-**关键洞察**：
-$$x^2+y^2+z^2-c^2t^2=0$$
+---
+layout: center
+class: text-center
+zoom: 0.85
+---
 
-这一结论来自光速不变，暗示我们需要一种新的时空描述方式。
+# 闵可夫斯基的洞见
 
-</v-click>
+> 空间和时间本身并不存在，存在的只是某种将两者统一起来的结构。
+>
+> — 赫尔曼·闵可夫斯基
+
+---
+---
+
+# 构造第一组四维矢量
+
+由 $x^2+y^2+z^2-c^2t^2=0$ 出发，构造**位置-时间四维矢量**：
+
+$$
+X_\mu = \begin{pmatrix}
+x \\ y \\ z \\ ict
+\end{pmatrix}
+$$
+
+- 三个空间坐标 $(x, y, z)$
+- 虚时间坐标 $ict$
+- 对光信号，模长 $|X|^2 = 0$ 在任何参考系中恒成立
+
+**核心思想：**
+
+$$
+\text{物理问题} \xrightarrow{\text{四维矢量}} \text{几何问题}
+$$
+
+狭义相对论本质上就是**洛伦兹群的不变式的理论**。
 
 ---
 
-# 闵可夫斯基时空的解决方案
+# 洛伦兹变换 — 一般形式
 
-<v-click>
-
-由光速不变式：
-$$x^2+y^2+z^2-c^2t^2=0$$
-
-</v-click>
-
-<v-click>
-
-我们可以构造**第一组四维矢量**：
-$$(x,y,z,ict)$$
-
-很显然它在任何情况下模长都为0。
-
-</v-click>
-
-<v-click>
-
-**核心思想**：狭义相对论本质上就是**洛伦兹群的不变式的理论**，通过构造闵可夫斯基时空，我们可以优雅地解决理解复杂度问题。
-
-</v-click>
-
----
-
-# 洛伦兹变换的矩阵推导
-
-从一般变化式出发：
+设 $S'$ 系沿 $x$ 方向以速度 $v$ 相对 $S$ 运动，一般线性变换为：
 
 $$
 \begin{pmatrix}
-     x' \\
-     y' \\
-     z' \\
-     ict'
+x' \\ y' \\ z' \\ ict'
 \end{pmatrix}
 =
 \begin{pmatrix}
-     a_{11} & a_{12} & a_{13} & a_{14} \\
-     a_{21} & a_{22} & a_{23} & a_{24} \\
-     a_{31} & a_{32} & a_{33} & a_{34} \\
-     a_{41} & a_{42} & a_{43} & a_{44}
+a_{11} & a_{12} & a_{13} & a_{14} \\
+a_{21} & a_{22} & a_{23} & a_{24} \\
+a_{31} & a_{32} & a_{33} & a_{34} \\
+a_{41} & a_{42} & a_{43} & a_{44}
 \end{pmatrix}
 \begin{pmatrix}
-     x \\
-     y \\
-     z \\
-     ict
+x \\ y \\ z \\ ict
 \end{pmatrix}
 $$
 
-<v-click>
+**约束条件：** 坐标原点 $O'$ 在 $S$ 系中运动 $x = vt$，在 $S'$ 系中 $x' = 0$
 
-考虑坐标原点$O$在$S'$系中的运动方程：
-$$x' = a_{14} t, \quad y' = a_{24} t, \quad z'=a_{34} t, \quad t'=a_{44} t$$
+代入得系数关系：$a_{11}v + a_{14}=0,\; a_{21}v + a_{24}=0,\; a_{31}v + a_{34}=0$
 
-因此有速度关系：$v_x'=-v$，$v_y'=0$，$v_z'=0$
-
-</v-click>
-
----
-
-# 洛伦兹变换推导 - 系数确定
-
-<v-click>
-
-对坐标原点$O'$，应有速度关系：
-$$\begin{gathered}
-a_{11}v + a_{14} = 0 \\
-a_{21}v + a_{24} = 0 \\
-a_{31}v + a_{34} = 0
-\end{gathered}$$
-
-其中$v_x=v$，$v_y=0$，$v_z=0$
-
-</v-click>
-
-<v-click>
-
-不妨令$a_{44}=\gamma$，则可得到：
-$$\begin{gathered}
-x'=\gamma x+a_{12}y+a_{13}z-\gamma vt \\
-y'=a_{22}y+a_{23}z \\
-z'=a_{32}y+a_{33}z \\
-t'=a_{41}x+a_{42}y+a_{43}z+\gamma t
-\end{gathered}$$
-
-</v-click>
+```mermaid {theme: 'neutral', scale: 0.7}
+sequenceDiagram
+    participant S as S 系
+    participant S_prime as S' 系 (v 运动)
+    S->>S_prime: 坐标变换 x → x'
+    Note over S,S_prime: 光速不变: c 在 S 和 S' 中相同
+    S_prime-->>S: 逆变换 x' → x
+    Note over S,S_prime: 相对性原理: 物理定律形式相同
+```
 
 ---
 
-# 洛伦兹变换推导 - 不变式条件
+# 洛伦兹变换 — 确定系数
 
-将变换式代入不变式条件：
-$$x'^2+y'^2+z'^2-c^2t'^2=x^2+y^2+z^2-c^2t^2$$
-
-<v-click>
-
-加上位置空间的各向同性条件，由系数对比可知：
-$$\begin{gathered}
-\gamma = \frac{1}{\sqrt{1-\beta^2}}, \quad \beta=\frac{v}{c} \\
-a_{41}=\frac{\gamma v}{c^2}, \quad a_{12}=a_{13}=a_{42}=a_{43}=0 \\
-a_{22}=a_{33}=1, \quad a_{23}=a_{32}=0
-\end{gathered}$$
-
-</v-click>
-
-<v-click>
-
-又由$v=0$的变换为恒等变换可知$\gamma$为正。
-
-</v-click>
-
----
-
-# 洛伦兹变换矩阵
-
-经过推导，得到完整的洛伦兹变换矩阵：
+令 $a_{44} = \gamma$，由各向同性可设非对角空间项为零。代入不变式：
 
 $$
-\begin{pmatrix}
-     x' \\
-     y' \\
-     z' \\
-     ict'
-\end{pmatrix}
-=
-\begin{pmatrix}
-     \gamma & 0 & 0 & i \gamma \beta \\
-     0 & 1 & 0 & 0 \\
-     0 & 0 & 1 & 0 \\
-     -i \gamma \beta & 0 & 0 & \gamma
-\end{pmatrix}
-\begin{pmatrix}
-     x \\
-     y \\
-     z \\
-     ict
-\end{pmatrix}
+x'^2+y'^2+z'^2-c^2t'^2 = x^2+y^2+z^2-c^2t^2
 $$
 
-其中：$\gamma = \frac{1}{\sqrt{1-\beta^2}}$，$\beta=\frac{v}{c}$
+解得：
+
+$$
+\gamma = \frac{1}{\sqrt{1-\beta^2}},\quad a_{41} = \frac{\gamma v}{c^2},\quad \beta = \frac{v}{c}
+$$
+
+**变换矩阵：**
+
+<div class="my-5 py-3 px-5 border border-gray-200/50">
+
+$$
+L = \begin{pmatrix}
+\gamma & 0 & 0 & i\gamma\beta \\
+0 & 1 & 0 & 0 \\
+0 & 0 & 1 & 0 \\
+-i\gamma\beta & 0 & 0 & \gamma
+\end{pmatrix},\qquad
+\gamma = \frac{1}{\sqrt{1-\beta^2}},\;\; \beta = \frac{v}{c}
+$$
+
+<p class="text-xs text-gray-400 text-center mt-2" v-mark.underline>洛伦兹变换矩阵</p>
+
+</div>
 
 ---
 
 # 基础四维矢量
 
-除了时空坐标四维矢量，还有其他重要的四维矢量：
+除了位置-时间四维矢量，还有以下常见的四维矢量：
 
-<div class="grid grid-cols-2 gap-12">
+1. **四维波矢**：$\displaystyle k_\mu = (k_x, k_y, k_z, i\frac{\omega}{c})$，由 $kr-\omega t=0$ 的光程不变理解
+
+2. **四维电流密度**：$\displaystyle j_\mu = (j_x, j_y, j_z, ic\rho)$，由电荷守恒 $\nabla\cdot\boldsymbol{j} + \partial\rho/\partial t = 0$ 理解
+
+3. **四维动量**：$\displaystyle p_\mu = (p_x, p_y, p_z, i\frac{W}{c})$，$W$ 为总能量
+
 <div>
 
-1. **四维波矢**：
-   $$k_p=(k_x, k_y, k_z, i\frac{\omega}{c})$$
-   通过 $kr-\omega t=0$ 来理解
+| 物理量 | 表达式 |
+|:---|:---|
+| 四维速度 | $\displaystyle U_\mu = \frac{dx_\mu}{d\tau} = \gamma(\boldsymbol{u}, ic)$ |
+| 四维动量 | $p_\mu = mU_\mu$ |
+| 四维电流 | $j_\mu = \rho_0 U_\mu$ |
 
-<v-click>
-
-2. **四维电流密度矢量**：
-   $$j_p=(j_x, j_y, j_z, ic\rho)$$
-   通过 $\nabla \cdot j + \frac{\partial \rho}{\partial t}=0$ 来理解
-
-</v-click>
-
-</div>
-<div>
-
-<v-click>
-
-3. **四维动量矢量**：
-   $$p_\mu = (p_x, p_y, p_z, i\frac{W}{c})$$
-
-</v-click>
-
-<v-click>
-
-**重要关系**：
-- 四维速度：$U_\mu = \frac{dx_\mu}{d\tau}=\gamma(u,ic)$
-- $p_\mu = mU_\mu$，$j_p=\rho U_p$
-
-</v-click>
-
-</div>
 </div>
 
 ---
-
-# 四维矢量的洛伦兹协变性
-
-**四维矢量内积定义**：
-$$X \circ Y = x x' + y y' + z z' - c^2 tt'$$
-
-<v-click>
-
-**协变性证明**：设四维矢量$X$在$S$系中表示为$X$，在$S'$中表示为$X'$，通过洛伦兹变换矩阵$L$相关联：$X' = LX$，$Y' = LY$
-
-</v-click>
-
-<v-click>
-
-变换后的内积为：
-$$X' \circ Y' = (X')^T Y' = (LX)^T (LY) = X^T L^T L Y$$
-
-</v-click>
-
-<v-click>
-
-由于洛伦兹变换矩阵$L$在虚时间坐标系中满足正交条件$L^T L = I$：
-$$X^T L^T L Y = X^T I Y = X^T Y = X \circ Y$$
-
-**结论**：$X' \circ Y' = X \circ Y$ - 内积在洛伦兹变换下保持不变！
-
-</v-click>
-
+zoom: 0.85
 ---
 
-# 洛伦兹协变性的物理意义
+# 四维矢量关系
 
-<div class="grid grid-cols-2 gap-12">
-<div>
+```mermaid {theme: 'neutral', scale: 0.85}
+flowchart LR
+    X["$X_\mu$"] -->|"$d/d\tau$"| U["$U_\mu$"]
+    U -->|"$\times m$"| P["$P_\mu$"]
+    U -->|"$\times \rho_0$"| J["$J_\mu$"]
+    style X fill:#f9f9f9,stroke:#999,stroke-width:1
+    style U fill:#f9f9f9,stroke:#999,stroke-width:1
+    style P fill:#f0f4ff,stroke:#666,stroke-width:1
+    style J fill:#f0f4ff,stroke:#666,stroke-width:1
+```
 
-**数学意义**：
-- 四维矢量内积是洛伦兹不变量
+---
+layout: two-cols
+transition: slide-up
+---
+
+<div class="absolute top-4 right-4 text-xs tracking-widest text-gray-400/70 uppercase border border-gray-200/30 px-2 py-0.5">
+  协变性原理
+</div>
+
+# 洛伦兹协变性的数学基础
+
+::left::
+
+**四维内积定义：**
+
+$$
+X \circ Y = xx' + yy' + zz' - c^2 tt'
+$$
+
+<br>
+
+**变换关系：** 设 $X' = LX$，$Y' = LY$，$L$ 为洛伦兹变换矩阵
+
+**证明：**
+
+$$
+\begin{aligned}
+X' \circ Y' &= (X')^T Y' \\
+&= (LX)^T (LY) = X^T L^T L Y
+\end{aligned}
+$$
+
+::right::
+
+洛伦兹变换矩阵 $L$ 满足伪正交条件：
+
+$$
+L^T L = I
+$$
+
+因此：
+
+$$
+X^T L^T L Y = X^T I Y = X \circ Y
+$$
+
+<br>
+
+<div class="my-5 py-3 px-5 border border-gray-200/50">
+
+$$
+X' \circ Y' = X \circ Y
+$$
+
+</div>
+
+内积在洛伦兹变换下保持不变。
+
+---
+layout: two-cols
+transition: slide-up
+---
+
+# 协变性条件的物理意义
+
+::left::
+
+**数学意义：**
+
+- 四维矢量内积是**洛伦兹不变量**
 - 在任何惯性参考系中数值相同
-- 正交矩阵性质确保变换的可逆性
+- 可逆变换确保物理结果的一致性
 
-<v-click>
+**物理意义：**
 
-**物理意义**：
 - 物理定律在所有惯性系中形式相同
-- 可通过构造不变量简化计算
-- 无需担心参考系选择影响结果
+- 通过不变量可大幅简化计算
+- 无需担心参考系选择的影响
 
-</v-click>
+::right::
 
-</div>
-<div>
+**实际应用：**
 
-<v-click>
+四维矢量模长是不变量：
 
-**实际应用**：
-- 四维矢量模长：$X \circ X = x^2+y^2+z^2-c^2t^2$
-- 在任何参考系中都是不变的
-- 为解决复杂相对论问题提供统一框架
+$$
+X \circ X = x^2 + y^2 + z^2 - c^2 t^2
+$$
 
-</v-click>
+因此可以选择**最方便的参考系**进行计算 — 通常选质心系或静止系，结果自动满足协变性。
 
-<v-click>
-
-这一特性使我们可以选择最方便的参考系进行计算，而不必担心物理结果的正确性。
-
-</v-click>
-
-</div>
-</div>
+**例：** 两粒子碰撞问题，可在质心系中计算产生阈值，再变换回实验室系。
 
 ---
+layout: two-cols
+transition: slide-up
+---
 
-# 特殊四维矢量的内积与守恒
+# 能量-动量关系
 
-<div class="grid grid-cols-2 gap-12">
-<div>
+::left::
 
-1. **四维速度的内积**：
-   $$U \circ U = -c^2$$
+**四维速度的内积：**
 
-<v-click>
+$$
+U \circ U = -c^2
+$$
 
-2. **四维动量的内积**：
-   $$P \circ P = -m^2c^2$$
-   
-   利用洛伦兹协变性：
-   $$P \circ P = -\left(\frac{E_{tot}}{c}\right)^2 + p^2$$
-   
-   注意到在静止系中：$P' \circ P' = -\left(\frac{E_0}{c}\right)^2 = -m^2c^2$
+**四维动量的内积 — 静止系：**
 
-</v-click>
+$$
+P \circ P = -\left(\frac{E_0}{c}\right)^2 = -m^2 c^2
+$$
 
-</div>
-<div>
+**四维动量的内积 — 任意系：**
 
-<v-click>
+$$
+P \circ P = -\left(\frac{E_{tot}}{c}\right)^2 + p^2
+$$
 
-得到著名的**相对论能量-动量关系**：
-$$E_{tot}^2 = E_0^2 + p^2c^2$$
+::right::
 
-</v-click>
+**相对论能量-动量关系：**
 
-<v-click>
+<div class="my-5 py-3 px-5 border border-gray-200/50">
 
-3. **对光子**：
-   $$E_{tot}=pc, \quad P \circ P = 0$$
+$$
+E_{tot}^2 = E_0^2 + p^2 c^2
+$$
 
-光子必须以光速运动，不能静止。
-
-</v-click>
+<p class="text-xs text-gray-400 text-center mt-2" v-mark.underline>相对论能量-动量关系</p>
 
 </div>
-</div>
+
+<br>
+
+**对光子：**
+
+- $m = 0,\; v = c$
+- $E_{tot} = pc$
+- $P \circ P = 0$
+
+光子不能静止，只能以光速运动。
 
 ---
+layout: two-cols
+transition: slide-up
+---
+
+<div class="absolute top-4 right-4 text-xs tracking-widest text-gray-400/70 uppercase border border-gray-200/30 px-2 py-0.5">
+  物理应用
+</div>
 
 # 相对论多普勒效应
 
+::left::
+
 由四维波矢的洛伦兹变换：
 
-$$k'_x = \gamma\left(k_x - \frac{v}{c^2}\omega\right), \quad k'_y = k_y, \quad k'_z = k_z, \quad \omega' = \gamma(\omega - v k_x)$$
+$$
+\begin{aligned}
+k'_x &= \gamma\left(k_x - \frac{v}{c^2}\,\omega\right) \\
+k'_y &= k_y \\
+k'_z &= k_z \\
+\omega' &= \gamma(\omega - v k_x)
+\end{aligned}
+$$
 
-<v-click>
+::right::
 
-得到相对论多普勒效应：
-$$\omega' = \gamma\omega\left(1 - \frac{v}{c}\cos\theta\right)$$
+代入 $k_x = \dfrac{\omega}{c}\cos\theta$：
 
-这是经典多普勒效应的相对论修正版本。
+$$
+\omega' = \gamma\,\omega\left(1 - \frac{v}{c}\cos\theta\right)
+$$
 
-</v-click>
+**讨论：**
+
+- $\theta = 0$：$\omega' = \gamma\omega(1 - v/c)$ — **蓝移**
+- $\theta = \pi$：$\omega' = \gamma\omega(1 + v/c)$ — **红移**
+- $\theta = \pi/2$：$\omega' = \gamma\omega$ — 纯相对论**时间膨胀**
 
 ---
 layout: figure-side
@@ -447,27 +462,24 @@ figureSide: right
 
 # 粒子碰撞湮灭产生光子
 
-各个粒子的四维动量：
+**四维动量（以光子形式出射）：**
 
-1. **入射粒子**：$P_1=\gamma m \cdot (v, 0, 0, ic)$
-2. **静止粒子**：$P_2=M \cdot (0, 0, 0, ic)$  
-3. **垂直出射光子**：$P_3=\frac{hf_1}{c} \cdot (0, 1, 0, i)$
-4. **倾斜出射光子**：$P_4=\frac{hf_2}{c} \cdot (\cos\theta, -\sin\theta, 0, i)$
+- $P_1 = (\gamma m v,\;0,\;0,\;i\gamma m c)$
+- $P_2 = (0,\;0,\;0,\;iMc)$
+- $P_3 = (0,\;hf_1/c,\;0,\;ihf_1/c)$
+- $P_4 = (\tfrac{hf_2}{c}\cos\theta,\;-\tfrac{hf_2}{c}\sin\theta,\;0,\;i\tfrac{hf_2}{c})$
 
-<v-click>
+**守恒 $P_1 + P_2 = P_3 + P_4$：**
 
-由四维动量守恒 $P_1 + P_2 = P_3 + P_4$，得到：
-$$\begin{gathered}
-E_1 + E_2 = E_3 + E_4\\
-E_1 \cdot \frac{v}{c} = E_4 \cdot \cos\theta \\
-0 = E_3 - E_4 \cdot \sin\theta
-\end{gathered}$$
-
-经过计算可得：$E_1 = E_4$，$E_2 = E_3$
-
-最终解出：$$\cos\theta = \frac{v}{c} = \sqrt{1 - \frac{E_2^2}{E_1^2}}$$
-
-</v-click>
+$$
+\begin{cases}
+\gamma m v = \dfrac{hf_2}{c}\cos\theta \\[4pt]
+0 = \dfrac{hf_1}{c} - \dfrac{hf_2}{c}\sin\theta \\[4pt]
+\gamma m c^2 + Mc^2 = hf_1 + hf_2
+\end{cases}
+\quad\Rightarrow\quad
+\cos\theta = \frac{v}{c}
+$$
 
 ---
 layout: figure-side
@@ -478,25 +490,31 @@ figureSide: right
 
 # 光照射粒子产生新粒子
 
-四维动量分析：
+**四维动量：**
 
-1. **入射光子**：$P_1=\frac{hf}{c} \cdot (1, 0, 0, i)$
-2. **静止粒子**：$P_2=M \cdot (0, 0, 0, ic)$
-3. **新粒子系统**：$P_3$
+- $P_1 = (\tfrac{hf}{c},\;0,\;0,\;i\tfrac{hf}{c})$ — 入射光子
+- $P_2 = (0,\;0,\;0,\;iMc)$ — 静止靶粒子
+- $P_3 = P_1 + P_2$ — 新粒子系统
+
+**平方守恒 $|P_3|^2 = |P_1+P_2|^2$：**
+
+$$
+0 + 2hfM + (Mc)^2 \approx (M + 2m)^2 c^2
+$$
 
 <v-click>
 
-由 $P_1 + P_2 = P_3$ 和平方守恒：
-$$0 + 2hfM + (Mc)^2 \approx (M + 2m)^2c^2$$
+**阈值条件：**
 
-</v-click>
+<div class="my-5 py-3 px-5 border border-gray-200/50" v-mark.circle>
 
-<v-click>
+$$
+hf \approx 2mc^2\left(1 + \frac{m}{M}\right)
+$$
 
-得到阈值条件：
-$$hf \approx 2mc^2\left(1 + \frac{m}{M}\right)$$
+</div>
 
-**重要结论**：入射光子能量必须至少是产生粒子静止能量的两倍！
+入射光子能量必须至少是产生粒子静止能量的两倍。
 
 </v-click>
 
@@ -509,21 +527,27 @@ figureSide: right
 
 # 完全非弹性碰撞
 
-四维动量守恒：$P_1 + P_2 = P_3$
+$P_1 + P_2 = P_3$，$P_3$ 为合并后粒子的四维动量。
 
 <v-click>
 
-平方后得到新粒子质量：
-$$m_1^2 + 2\gamma_1\gamma_2m_1m_2 \cdot \frac{(c^2-v_1v_2)}{c^2} + m_2^2 = m_3^2$$
+**新粒子质量平方：**
+
+$$
+m_3^2 = m_1^2 + m_2^2 + 2\gamma_1\gamma_2 m_1 m_2 \frac{c^2 - v_1 v_2}{c^2}
+$$
 
 </v-click>
 
 <v-click>
 
-新粒子速度：
-$$v_3 = \frac{\gamma_1 m_1 v_1 + \gamma_2 m_2 v_2}{\gamma_1 m_1 + \gamma_2 m_2}$$
+**新粒子速度：**
 
-这展示了四维动量方法在处理复杂碰撞问题时的威力。
+$$
+v_3 = \frac{\gamma_1 m_1 v_1 + \gamma_2 m_2 v_2}{\gamma_1 m_1 + \gamma_2 m_2}
+$$
+
+与经典公式 $v = \dfrac{m_1 v_1 + m_2 v_2}{m_1 + m_2}$ 对比可见 $\gamma$ 因子的引入。
 
 </v-click>
 
@@ -536,19 +560,18 @@ figureSide: right
 
 # 完全弹性碰撞
 
-更复杂的四维动量守恒问题：
+**守恒 $P_1 + P_2 = P_3 + P_4$：**
 
-四个粒子的四维动量：
-1. $P_1=\gamma_1 m \cdot (v, 0, 0, ic)$ （入射）
-2. $P_2=M \cdot (0, 0, 0, ic)$ （静止）
-3. $P_3 = \gamma_3 M \cdot (w\cos\theta, w\sin\theta, 0, ic)$ （散射1）
-4. $P_4 = \gamma_4 m \cdot (r\cos\alpha, r\sin\alpha, 0, ic)$ （散射2）
+- $P_1 = (\gamma_1 m v,\;0,\;0,\;i\gamma_1 m c)$ — 入射
+- $P_2 = (0,\;0,\;0,\;iMc)$ — 静止靶
+- $P_3 = \gamma_3 M (w\cos\theta,\;w\sin\theta,\;0,\;ic)$ — 反冲
+- $P_4 = \gamma_4 m (r\cos\alpha,\;r\sin\alpha,\;0,\;ic)$ — 散射
 
-<v-click>
+利用内积关系可解出 $\theta,\alpha$ 与能量的精确关系：
 
-通过四维内积关系，可以解出散射角度和能量分布的精确关系。
-
-</v-click>
+$$
+P_1 \circ P_2 = P_3 \circ P_4,\quad |P_3|^2 = -M^2 c^2,\quad |P_4|^2 = -m^2 c^2
+$$
 
 ---
 layout: figure-side
@@ -559,55 +582,36 @@ figureSide: right
 
 # 康普顿散射
 
-经典的量子电动力学过程：
+**守恒 $P_1 + P_2 = P_3 + P_4$：**
 
-1. **入射光子**：$P_1=\frac{hf}{c} \cdot (1, 0, 0, i)$
-2. **静止电子**：$P_2=m \cdot (0, 0, 0, ic)$
-3. **散射光子**：$P_3 = \frac{hf'}{c} \cdot (\cos\theta, \sin\theta, 0, i)$
-4. **反冲电子**：$P_4 = \gamma m \cdot (\vec{v}, ic)$
+- $P_1 = (\tfrac{hf}{c},\;0,\;0,\;i\tfrac{hf}{c})$ — 入射光子
+- $P_2 = (0,\;0,\;0,\;imc)$ — 静止电子
+- $P_3 = \tfrac{hf'}{c}(\cos\theta,\;\sin\theta,\;0,\;i)$ — 散射光子
+- $P_4 = \gamma m(\boldsymbol{v},\;ic)$ — 反冲电子
 
-<v-click>
+**巧妙技巧：** 用 $P_1 \circ P_2 = P_3 \circ P_4$ 避开反冲电子的具体参数。
 
-通过四维动量守恒的巧妙应用：
-$$P_1 \circ P_2 = P_3 \circ P_4$$
-
-</v-click>
-
-<v-click>
-
-得到康普顿散射的经典公式：
-$$\lambda'-\lambda = \frac{h}{m_0c}(1-\cos\theta)$$
-
-</v-click>
-
----
-
-# 康普顿散射 - 详细推导
+$$
+m c \cdot \frac{h}{\lambda} = \frac{h^2}{\lambda\lambda'}(1-\cos\theta) + m c \cdot \frac{h}{\lambda'}
+$$
 
 <v-click>
 
-从四维动量守恒：$P_1 + P_2 = P_3 + P_4$
+**结果：**
 
-利用巧妙的内积关系：$P_1 \circ P_2 = P_3 \circ P_4$
+<div class="my-5 py-3 px-5 border border-gray-200/50" v-mark.circle>
 
-</v-click>
+$$
+\lambda' - \lambda = \frac{h}{m_0 c}(1 - \cos\theta)
+$$
 
-<v-click>
+</div>
 
-左边：$P_1 \circ P_2 = m_0 c \cdot \frac{h}{\lambda}$
-
-右边：$P_3 \circ P_4$需要详细计算
-
-</v-click>
-
-<v-click>
-
-另外，从$P_1 \circ P_3 + P_2 \circ P_3 = P_3 \circ P_3 + P_4 \circ P_3$可得：
-$$\frac{h}{\lambda} \cdot \frac{h}{\lambda'}(1-\cos \theta)+m_0 \cdot c \cdot \frac{h}{\lambda'}=m_0 \cdot c \cdot \frac{h}{\lambda}$$
-
-重新整理即可得到经典的康普顿散射公式。
+其中 $\displaystyle \frac{h}{m_0 c} = \lambda_c \approx 2.426 \times 10^{-12}\,\text{m}$ 为**康普顿波长**。
 
 </v-click>
+
+**推导过程：** 从 $P_1 \circ P_2 = P_3 \circ P_4$ 出发，利用 $P_4 = P_1 + P_2 - P_3$ 代入展开（$P_3 \circ P_3 = 0$），整理即得。
 
 ---
 layout: figure-side
@@ -620,68 +624,128 @@ figureSide: right
 
 高能电子与低能光子的相互作用：
 
-1. **入射光子**：$P_1=\frac{hf}{c} \cdot (1, 0, 0, i)$
-2. **高速电子**：$P_2 = \gamma_2 m \cdot (v, 0, 0, ic)$
-3. **高能光子**：$P_3 = \frac{hf'}{c} \cdot (1, 0, 0, i)$
-4. **低能电子**：$P_4 = \gamma_4 m \cdot (v', 0, 0, ic)$
+- $P_1 = (\tfrac{hf}{c},\;0,\;0,\;i\tfrac{hf}{c})$ — 入射光子
+- $P_2 = (\gamma_2 m v,\;0,\;0,\;i\gamma_2 m c)$ — 高速电子
+- $P_3 = (\tfrac{hf'}{c},\;0,\;0,\;i\tfrac{hf'}{c})$ — 出射光子
+- $P_4 = (\gamma_4 m v',\;0,\;0,\;i\gamma_4 m c)$ — 低能电子
 
 <v-click>
 
-对于接近光速的电子($v \approx c$)：
-$$hf' \cdot \left(\frac{1}{\gamma_2 mc^2} \cdot hf + \frac{1}{2}\left(1-\frac{v}{c}\right)\right) = hf$$
+对接近光速的电子 $(v \approx c)$：
 
-这建立了入射与出射光子频率的关系。
+$$
+hf' \cdot \left(\frac{1}{\gamma_2 m c^2}\cdot hf + \frac{1}{2}\left(1-\frac{v}{c}\right)\right) \approx hf
+$$
+
+</v-click>
+
+<v-click>
+
+**天体物理应用：** 宇宙 X 射线和伽马射线的重要产生机制 — 高能宇宙线电子与 CMB 光子相互作用，将之散射到高能波段。
 
 </v-click>
 
 ---
+layout: default
+---
 
-# 对四维矢量的思考
+# 实战举例：粒子衰变
 
-<div class="grid grid-cols-2 gap-12">
-<div>
+> **问题：** 一个静质量为 $m$ 的粒子静止时衰变为两个光子。求每个光子的能量。
 
-**四维矢量的优势**：
+<v-click>
+
+**四维动量守恒：** 衰变前 $P = (0, 0, 0, imc)$，衰变后 $P_1 + P_2 = P$
+
+由光子性质 $|P_1|^2 = |P_2|^2 = 0$ 和动量守恒，可得两个光子能量相等：
+
+<div class="my-4 py-3 px-5 border border-gray-200/50">
+
+$$
+E_1 = E_2 = \frac{mc^2}{2}
+$$
+
+</div>
+
+</v-click>
+
+<v-click>
+
+**要点**：无需任何洛伦兹变换，仅用四维矢量不变量就得到了答案。这就是四维矢量方法的威力。
+
+</v-click>
+
+<div class="absolute top-4 right-4 text-xs tracking-widest text-gray-400/70 uppercase border border-gray-200/30 px-2 py-0.5">
+  方法论总结
+</div>
+
+<br>
+
+<div class="text-center text-xl font-light tracking-tight">
+
+任给一个物理问题 → 构造对应的四维矢量 → 利用洛伦兹不变量 → 在最方便参考系求解
+
+</div>
+
+```mermaid {theme: 'neutral', scale: 0.85}
+flowchart LR
+    A["物理问题"] --> B["构造四维矢量"]
+    B --> C["洛伦兹不变量"]
+    C --> D["方便参考系求解"]
+    D --> E(("答案"))
+    style A fill:#f0f0f0,stroke:#999,stroke-width:1
+    style E fill:#e8f0fe,stroke:#666,stroke-width:1
+```
+
+<span class="text-sm text-gray-500">核心优势：</span> 不必关心具体参考系中的繁琐变换，只需要抓住不变量，就能得到物理上正确的结论。
+
+---
+layout: two-cols
+transition: slide-up
+---
+
+# 思考与总结
+
+::left::
+
+<div class="text-xs tracking-widest text-gray-400 uppercase mb-2">核心优势</div>
+
 - 为理解相对论现象提供了统一且优雅的数学框架
-- 将复杂的洛伦兹变换问题转化为简单的矢量运算
-- 通过不变量自动满足相对论的协变性要求
+- 将洛伦兹变换转化为简单的矢量运算
+- 通过不变量自动满足协变性要求
 
-<v-click>
+<div class="text-xs tracking-widest text-gray-400 uppercase mt-6 mb-2">应用价值</div>
 
-**应用价值**：
-- 简化复杂的粒子物理计算
+- 简化粒子物理计算
 - 提供深刻的物理洞察
-- 统一处理各种时空变换问题
+- 统一处理各类时空变换问题
 
-</v-click>
+::right::
 
-</div>
-<div>
+<div class="text-xs tracking-widest text-gray-400 uppercase mb-2">学习建议</div>
 
-<v-click>
+- 竞赛中可用于验证经典方法的结果
+- 重点理解构造不变量的思维方式
+- 抽象的数学工具能推动对物理的深入思考
 
-**学习建议**：
-- 在物理竞赛中，对极其有把握的题目可以尝试使用
-- 更重要的是用作验证经典方法的工具
-- 抽象的数学工具可以大大推动我们对物理的思考
+<div class="text-xs tracking-widest text-gray-400 uppercase mt-6 mb-2">典型步骤</div>
 
-</v-click>
-
-<v-click>
-
-> 也许有时候，抽象的数学工具可以大大推动我们对物理的思考。
-
-</v-click>
-
-</div>
-</div>
+1. 识别问题中涉及的四维矢量
+2. 写出守恒 / 变换关系
+3. 利用内积不变量消去未知量
+4. 解出目标物理量
 
 ---
-layout: end
+layout: center
+class: text-center
 ---
 
-# 谢谢！
+# 谢谢
 
-希望这篇基础的介绍性文章可以给你一些启示。
+<div class="text-gray-500 font-light tracking-wide">
+  希望这篇基础的介绍性文章可以给你一些启示。
+</div>
 
-四维矢量的妙用远不只于此，它为我们理解相对论世界提供了一个强大而优雅的工具。
+<div class="text-gray-400 font-light tracking-wide mt-6 text-sm">
+  四维矢量的妙用远不只于此，它为我们理解相对论世界提供了一个强大而优雅的工具。
+</div>
