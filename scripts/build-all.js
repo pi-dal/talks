@@ -51,9 +51,8 @@ function buildTalk(talkDir) {
     
     // Build the presentation with correct base path
     const basePath = `/${talkDir.name}/`
-    execSync('pnpm run build', { 
-      stdio: 'inherit',
-      env: { ...process.env, SLIDEV_BASE: basePath }
+    execSync(`pnpm run build -- --base ${basePath}`, { 
+      stdio: 'inherit'
     })
     
     console.log(`✅ Built ${talkDir.name}`)
