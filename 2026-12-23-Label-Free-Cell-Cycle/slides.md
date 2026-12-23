@@ -16,10 +16,15 @@ layout: default
   <div class="flex flex-col gap-5 items-start text-left">
     <h1 class="!text-[2.4rem] !leading-[1.2] !my-0">不染色识别活细胞<br />有丝分裂周期</h1>
     <p class="!text-[15px] !text-[#4B5B52] !my-0 leading-relaxed max-w-[490px]">从实验五的 3 层 CNN 与交叉熵出发，针对 3.2 万张活细胞显微照里“样本极度不均”和“荧光染色伤细胞”两个难题，用环形打分、跨模态师生蒸馏与虚拟荧光染色，让模型上线后<b>只靠自然光就能认准 7 个分裂阶段</b>，并做成可实时拖图测试的网页工作台。</p>
-    <div class="pt-4 mt-1 w-full border-t border-[#DDE5E0] flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono text-[#5D6E65]">
-      <span class="font-semibold text-[#18201B]">李冠烨 · 许辰楠 · 邢艺瀚</span>
-      <span>PyTorch / FastAPI / Vue 3</span>
-      <span>公开细胞库 BBBC048</span>
+    <div class="pt-4 mt-1 w-full border-t border-[#DDE5E0] flex flex-col gap-1.5 text-xs font-mono text-[#5D6E65]">
+      <div class="flex flex-wrap gap-x-5 gap-y-1">
+        <span class="font-semibold text-[#18201B]">李冠烨 · 许辰楠 · 邢艺瀚</span>
+        <span>PyTorch / FastAPI / Vue 3</span>
+        <span>BBBC048</span>
+      </div>
+      <a href="https://github.com/pi-dal/Introduction-to-Artificial-Intelligence-pre" target="_blank" class="text-[11px] text-[#256B4B] hover:underline !border-none">
+        github.com/pi-dal/Introduction-to-Artificial-Intelligence-pre
+      </a>
     </div>
   </div>
   <div class="flex items-center justify-center">
@@ -519,9 +524,14 @@ entropy = -(probs * probs.clamp(min=1e-8).log()).sum(-1)  # 分歧越大值越�
   </div>
 </div>
 
-<div v-click="2" class="mt-6 pt-3 border-t border-[#E2E8E4] flex items-center justify-between text-xs text-[#4B5B52]">
-  <span>谢谢聆听，欢迎现场拖拽 <code>outputs/demo_examples/</code> 样例试测零染色与虚拟荧光 · 李冠烨 · 许辰楠 · 邢艺瀚</span>
-  <span class="font-mono text-[#256B4B]">uv run python server.py</span>
+<div v-click="2" class="mt-5 pt-3 border-t border-[#E2E8E4] flex items-center justify-between gap-4 text-xs text-[#4B5B52]">
+  <div class="flex flex-col gap-0.5">
+    <span>谢谢聆听，欢迎现场拖拽 <code>outputs/demo_examples/</code> 试测零染色与虚拟荧光 · 李冠烨 · 许辰楠 · 邢艺瀚</span>
+    <a href="https://github.com/pi-dal/Introduction-to-Artificial-Intelligence-pre" target="_blank" class="font-mono text-[11px] text-[#256B4B] hover:underline !border-none">
+      https://github.com/pi-dal/Introduction-to-Artificial-Intelligence-pre
+    </a>
+  </div>
+  <span class="font-mono text-[#256B4B] shrink-0">uv run python server.py</span>
 </div>
 
 <!--
