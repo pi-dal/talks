@@ -132,7 +132,7 @@
       实拍输入：仅明场 + 暗场（2 通道）
     </text>
     <text x="744.5" y="104" text-anchor="middle" fill="#4E6257" style="font-size: 9.6px; font-family: 'DM Sans', 'PingFang SC', sans-serif;">
-      无光毒性，活细胞可继续培养与追踪
+      免荧光光毒性，具备无损活细胞追踪潜力
     </text>
 
     <line x1="744.5" y1="113" x2="744.5" y2="127" stroke="#256B4B" stroke-width="1.6" marker-end="url(#lf-arrow-green)" />
@@ -159,7 +159,7 @@
       81.4% · 0.19 格
     </text>
     <text x="683" y="247" text-anchor="middle" fill="#52655B" style="font-size: 9.3px; font-family: 'DM Sans', 'PingFang SC', sans-serif;">
-      排序力反超染色 M4
+      整体精度追平染色教师
     </text>
 
     <!-- Output 2: Virtual Stain -->
@@ -167,8 +167,8 @@
     <text x="806" y="214" text-anchor="middle" fill="#7D4E0D" style="font-size: 10.8px; font-weight: 600; font-family: 'DM Sans', 'PingFang SC', sans-serif;">
       附赠虚拟荧光
     </text>
-    <text x="806" y="232" text-anchor="middle" fill="#18201B" style="font-size: 10px; font-weight: 600; font-family: 'JetBrains Mono', monospace;">
-      r = 0.991
+    <text x="806" y="232" text-anchor="middle" fill="#18201B" style="font-size: 9.3px; font-weight: 600; font-family: 'JetBrains Mono', monospace;">
+      r=0.991(核0.980)
     </text>
     <text x="806" y="247" text-anchor="middle" fill="#52655B" style="font-size: 9.3px; font-family: 'DM Sans', 'PingFang SC', sans-serif;">
       网页端实时生成复核
